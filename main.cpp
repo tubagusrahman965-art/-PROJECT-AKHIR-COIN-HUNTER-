@@ -90,3 +90,44 @@ vector<string> createMaze(int level) {
 
     return maze;
 }
+
+void showMenu() {
+
+    clear();
+
+    mvprintw(3, 10, "================================");
+    mvprintw(5, 17, "COIN HUNTER");
+    mvprintw(7, 10, "================================");
+
+    mvprintw(10, 13, "1. START GAME");
+    mvprintw(11, 13, "2. HOW TO PLAY");
+    mvprintw(12, 13, "3. EXIT");
+
+    mvprintw(15, 8, "Pilih menu menggunakan keyboard");
+
+    refresh();
+}
+
+void showHelp() {
+
+    clear();
+
+    mvprintw(3, 12, "CARA BERMAIN");
+
+    mvprintw(6, 8, "W / Panah Atas    : Bergerak ke atas");
+    mvprintw(7, 8, "S / Panah Bawah   : Bergerak ke bawah");
+    mvprintw(8, 8, "A / Panah Kiri    : Bergerak ke kiri");
+    mvprintw(9, 8, "D / Panah Kanan   : Bergerak ke kanan");
+
+    mvprintw(11, 8, "P : Pause");
+    mvprintw(12, 8, "Q : Kembali ke menu");
+
+    mvprintw(15, 8, "Kumpulkan semua koin ($).");
+    mvprintw(16, 8, "Temukan pintu keluar (E).");
+
+    mvprintw(19, 8, "Tekan tombol apa saja untuk kembali.");
+
+    refresh();
+
+    getch();
+}

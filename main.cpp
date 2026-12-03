@@ -262,3 +262,64 @@ void playGame() {
             if (maze[nextY][nextX] == '#') {
                 continue;
             }
+
+            char destination = maze[nextY][nextX];
+
+            // Mengambil koin
+            if (destination == '$') {
+
+                score += 10;
+                coinsLeft--;
+
+                maze[nextY][nextX] = '.';
+            }
+
+            // Memeriksa pintu keluar
+            if (destination == 'E') {
+
+                if (coinsLeft == 0) {
+
+                    levelComplete = true;
+
+                }
+                else {
+
+                    mvprintw(25, 5,
+                        "Pintu terkunci! Kumpulkan semua koin.");
+
+                    refresh();
+                    napms(1000);
+                }
+            }
+
+            playerX = nextX;
+            playerY = nextY;
+        }
+
+        if (!gameRunning) {
+            break;
+        }
+
+        timeout(-1);
+
+        // Tampilan level selesai
+        clear();
+
+        if (currentLevel < 3) {
+
+            score += 50;
+
+            mvprintw(8, 12, "LEVEL %d SELESAI!", currentLevel);
+
+            mvprintw(10, 12, "Bonus: +50 poin");
+
+            mvprintw(13, 8,
+                "Tekan tombol apa saja untuk lanjut.");
+
+        }
+        else {
+
+            
+
+
+

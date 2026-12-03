@@ -131,3 +131,134 @@ void showHelp() {
 
     getch();
 }
+void drawMaze(vector<string>& maze) {
+
+    clear();
+
+    mvprintw(0, 5, "========= MAZE ADVENTURE =========");
+
+    mvprintw(1, 5, "Level : %d / 3", currentLevel);
+    mvprintw(2, 5, "Score : %d", score);
+    mvprintw(3, 5, "Koin tersisa : %d", coinsLeft);
+
+    mvprintw(4, 5, "Kumpulkan semua koin untuk membuka pintu!");
+
+    for (int i = 0; i < ROWS; i++) {
+
+        for (int j = 0; j < COLS; j++) {
+
+            char symbol = maze[i][j];
+
+            if (symbol == 'S') {
+                symbol = '.';
+            }
+
+            if (i == playerY && j == playerX) {
+                symbol = 'P';
+            }
+
+            mvaddch(i + 6, j + 5, symbol);
+        }
+    }
+
+    mvprintw(22, 5, "WASD / Arrow : Bergerak");
+    mvprintw(23, 5, "P : Pause | Q : Kembali ke menu");
+
+    refresh();
+}
+
+void pauseGame() {
+
+    timeout(-1);
+
+    mvprintw(25, 5, "GAME PAUSED - Tekan tombol untuk lanjut");
+    refresh();
+
+    getch();
+
+    timeout(100);
+}
+
+void playGame() {
+
+    score = 0;
+
+    for (currentLevel = 1; currentLevel <= 3; currentLevel++) {
+
+        vector<string> maze = createMaze(currentLevel);
+
+        playerX = 1;
+        playerY = 1;
+
+        levelComplete = false;
+
+        // Menghitung jumlah koin
+        coinsLeft = 0;
+
+        for (int i = 0; i < ROWS; i++) {
+
+            for (int j = 0; j < COLS; j++) {
+
+                if (maze[i][j] == '$') {
+                    coinsLeft++;
+                }
+            }
+        }
+
+        timeout(100);
+
+        while (!levelComplete && gameRunning) {
+
+            drawMaze(maze);
+
+            int key = getch();
+
+            if (key == ERR) {
+                continue;
+            }
+
+            // Keluar ke menu
+            if (key == 'q' || key == 'Q') {
+                timeout(-1);
+                return;
+            }
+
+            // Pause
+            if (key == 'p' || key == 'P') {
+                pauseGame();
+                continue;
+            }
+
+            int nextX = playerX;
+            int nextY = playerY;
+
+            // Kontrol keyboard
+            if (key == KEY_UP || key == 'w' || key == 'W') {
+                nextY--;
+            }
+
+            else if (key == KEY_DOWN || key == 's' || key == 'S') {
+                nextY++;
+            }
+
+            else if (key == KEY_LEFT || key == 'a' || key == 'A') {
+                nextX--;
+            }
+
+            else if (key == KEY_RIGHT || key == 'd' || key == 'D') {
+                nextX++;
+            }
+
+            else {
+                continue;
+            }
+
+            // Memeriksa batas labirin dan tembok
+            if (nextX < 0 || nextX >= COLS ||
+                nextY < 0 || nextY >= ROWS) {
+                continue;
+            }
+
+            if (maze[nextY][nextX] == '#') {
+                continue;
+            }

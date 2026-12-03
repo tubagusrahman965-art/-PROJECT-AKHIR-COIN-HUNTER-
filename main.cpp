@@ -319,4 +319,68 @@ void playGame() {
         }
         else {
 
-            
+            score += 100;
+
+            mvprintw(7, 8, "SELAMAT! SEMUA LEVEL SELESAI!");
+
+            mvprintw(10, 12, "SKOR AKHIR: %d", score);
+
+            mvprintw(13, 8,
+                "Tekan tombol apa saja untuk kembali ke menu.");
+        }
+
+        refresh();
+
+        getch();
+    }
+
+    timeout(-1);
+}
+
+// ==========================================
+// PROGRAM UTAMA
+// ==========================================
+
+int main() {
+
+    initscr();
+
+    noecho();
+
+    curs_set(0);
+
+    keypad(stdscr, TRUE);
+
+    gameRunning = true;
+
+    while (gameRunning) {
+
+        showMenu();
+
+        int choice = getch();
+
+        if (choice == '1') {
+
+            playGame();
+
+        }
+
+        else if (choice == '2') {
+
+            showHelp();
+
+        }
+
+        else if (choice == '3' ||
+                 choice == 'q' ||
+                 choice == 'Q') {
+
+            gameRunning = false;
+
+        }
+    }
+
+    endwin();
+
+    return 0;
+}
